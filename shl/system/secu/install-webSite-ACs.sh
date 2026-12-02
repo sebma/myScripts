@@ -50,11 +50,10 @@ n && certFileName { print > certFileName }
 /-----END CERTIFICATE-----/ {if(n++) { close(certFileName);print certFileName;certFileName="" } }
 ' | while read certFileName; do
 		commonName=$(openssl x509 -noout -subject -in $certFileName | grep -oP '(?<=CN=).*' | sed 's/\s/-/g')
-		sudo mv -v $certFileName $acCertsDIR/$commonName.crt
+		$sudo mv -v $certFileName $acCertsDIR/$commonName.crt
 		# To test, type :
 		# sudo rm $acCertsDIR/$commonName.crt -vf && sudo update-ca-certificates -f
 		# and re-run this script.
 	done
-	sudo $updateCAsCMD
+	$sudo $updateCAsCMD
 fi
-
