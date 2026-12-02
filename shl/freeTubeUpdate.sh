@@ -46,9 +46,11 @@ if echo $distribID | egrep "debian|ubuntu" -q;then
 	isDebianLike=true
 	freeTubeInstalledVersion=$(dpkg-query --showformat='${Version}' -W freetube 2>/dev/null)
 	majorVersion=$(lsb_release -sr | cut -d. -f1)
+	chrome_sandbox=$(dpkg -L freetube | grep /chrome-sandbox$)
 fi
 
 if [ "$freeTubeLatestRelease" = "$freeTubeInstalledVersion" ];then
+	[ $majorVersion -ge 24 ] && stat $chrome_sandbox -c %a | grep 4755 -q || $sudo chmod -v 4755 $chrome_sandbox
 	echo "=> [$scriptBaseName] INFO : You already have the latest release, which is $freeTubeLatestRelease."
 else
 	echo "=> Fetching the latest freetube package URL ..."
@@ -64,7 +66,7 @@ else
 			time \wget -c -O $freeTubeLatestGitHubReleaseName "$freeTubeLatestGitHubReleaseURL"
 			$sudo apt install -V ./$freeTubeLatestGitHubReleaseName || rm -v ./$freeTubeLatestGitHubReleaseName
 			sync
-			[ $majorVersion -ge 24 ] && chrome_sandbox=$(dpkg -L freetube | grep /chrome-sandbox$) && $sudo chmod -v 4755 $chrome_sandbox
+			[ $majorVersion -ge 24 ] && stat $chrome_sandbox -c %a | grep 4755 -q || $sudo chmod -v 4755 $chrome_sandbox
 			cd - >/dev/null
 		fi
 	fi
