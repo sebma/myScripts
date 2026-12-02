@@ -18,7 +18,8 @@ esac
 test $(id -u) == 0 && local sudo="" || local sudo=$(type -P sudo)
 
 if [ $distribFamily == debian ];then
-	! which curl &>/dev/null && $sudo apt update && $sudo apt install -V curl -y
+	aptNoVerifyOption="Acquire::https::Verify-Peer=false"
+	! which curl &>/dev/null && $sudo apt -o $aptNoVerifyOption update && $sudo apt -o $aptNoVerifyOption install -V curl -y
 fi
 
 if ! which curl &>/dev/null;then
