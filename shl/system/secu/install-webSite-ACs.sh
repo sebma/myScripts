@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+if ! which curl &>/dev/null;then
+	echo "=> ERROR: You need to install <curl> first." >&2
+	exit 1
+fi
+
 source <(grep -w ID_LIKE /etc/os-release)
 if test -n "$ID_LIKE";then
 	distribFamily=( $ID_LIKE )
