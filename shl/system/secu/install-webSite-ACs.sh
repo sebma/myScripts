@@ -15,6 +15,12 @@ case $distribFamily in
 	*) ;;
 esac
 
+test $(id -u) == 0 && local sudo="" || local sudo=$(type -P sudo)
+
+if [ $distribFamily == debian ];then
+	! which curl &>/dev/null && $sudo apt update && $sudo apt install -V curl -y
+fi
+
 if ! which curl &>/dev/null;then
 	echo "=> ERROR: You need to install <curl> first." >&2
 	exit 1
