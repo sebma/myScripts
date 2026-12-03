@@ -45,17 +45,17 @@ if which curl &>/dev/null;then
 	getCertsCMD="curl -k -sSw %{certs} $webSite"
 elif which gnutls-cli &>/dev/null;then
 	#gnutls-cli $webSite -p $port < /dev/null | grep 'subject\s*.CN=[^,]*'
-	getCertsCMD="gnutls-cli --print-cert $webSite -p $port </dev/null"
+	getCertsCMD="gnutls-cli --print-cert $webSite -p $port"
 elif which openssl &>/dev/null;then
 	#openssl s_client -connect $webSite:$port < /dev/null 2>/dev/null | grep s:.*CN.
 	openssl s_client -connect $webSite:$port < /dev/null 2>/dev/null | grep "Verify return code: 0" -q
 	[ $? == 1 ] && retCode=60
-	getCertsCMD="openssl s_client -connect $fqdn:$port -showcerts < /dev/null 2>/dev/null"
+	getCertsCMD="openssl s_client -connect $fqdn:$port -showcerts"
 fi
 
 if [ $retCode == 60 ];then
-set -x
-	$getCertsCMD \
+#set -x
+	$getCertsCMD </dev/null 2>/dev/null \
 		| awk -v fqdn=$fqdn '
 n && /-----BEGIN CERTIFICATE-----/ { certFileName=fqdn "-" n ".crt" }
 n && certFileName { print > certFileName }
@@ -70,7 +70,7 @@ n && certFileName { print > certFileName }
 
 		$sudo mv -v $certFileName $acCertsDIR/$commonName.crt
 		openssl x509 -in $parent_AC_URL | $sudo openssl x509 -out $acCertsDIR/$parent_AC_CommonName.crt
-set +x
+#set +x
 		# To test, type :
 		# sudo rm $acCertsDIR/$commonName.crt -vf && sudo update-ca-certificates -f
 		# and re-run this script.
