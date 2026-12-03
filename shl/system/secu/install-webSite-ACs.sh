@@ -15,7 +15,7 @@ case $distribFamily in
 	*) ;;
 esac
 
-test $(id -u) == 0 && local sudo="" || local sudo=$(type -P sudo)
+test $(id -u) == 0 && sudo="" || sudo=$(type -P sudo)
 
 if [ $distribFamily == debian ];then
 	aptNoVerifyOption="Acquire::https::Verify-Peer=false"
