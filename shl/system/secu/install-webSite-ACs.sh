@@ -27,6 +27,11 @@ if ! which curl &>/dev/null;then
 	exit 1
 fi
 
+if [ $# != 1 ];then
+	echo "=> ERROR: Usage: $0 webSiteURL." >&2
+	exit 2
+fi
+
 webSite=$1
 curl -sI $webSite >/dev/null
 retCode=$?
