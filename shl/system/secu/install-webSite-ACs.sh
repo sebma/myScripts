@@ -48,7 +48,7 @@ type -P curl >/dev/null && curl -sSw %{certs} $webSite | egrep '(Subject|Issuer)
 if [ $retCode == 60 ];then
 #	gnutls-cli --print-cert $webSite -p $port </dev/null \
 #	openssl s_client -connect $fqdn:$port -showcerts < /dev/null 2>/dev/null \
-	curl -sSw %{certs} $webSite \
+	curl -k -sSw %{certs} $webSite \
 		| awk -v fqdn=$fqdn '
 n && /-----BEGIN CERTIFICATE-----/ { certFileName=fqdn "-" n ".crt" }
 n && certFileName { print > certFileName }
