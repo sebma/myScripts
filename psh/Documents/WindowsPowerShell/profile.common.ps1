@@ -116,7 +116,7 @@ function pow2($a,$n) {
 }
 
 function nocomment {
-	sls -n "^\s*(#|$|;|//)" @args | % Line
+	sls -NotMatch "^\s*(#|$|;|//)" @args | % Line
 }
 
 function times {
