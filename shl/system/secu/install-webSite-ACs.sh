@@ -49,7 +49,7 @@ fi
 #echo "=> retCode = $retCode"
 
 if [ $retCode == 60 ];then
-	$getCertsCMD </dev/null 2> /dev/null \
+	$getCertsCMD < /dev/null 2> /dev/null \
 		| awk -v fqdn=$fqdn '
 n && /-----BEGIN CERTIFICATE-----/ { certFileName=fqdn "-" n ".crt" }
 n && certFileName { print > certFileName }
