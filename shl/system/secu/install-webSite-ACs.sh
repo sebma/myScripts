@@ -32,30 +32,28 @@ if [ $# != 1 ];then
 	exit 2
 fi
 
+set -x
 webSite=$1
 fqdn=${webSite#http*://}
 fqdn=${fqdn%%/*}
 [[ $fqdn =~ ":" ]] && port=${fqdn#*:} && fqdn=${fqdn%:*} || port=443
 
-if which curl &>/dev/null;then
-	curl -sI $webSite >/dev/null
+if which curl &> /dev/null;then
+	curl -sI $webSite > /dev/null
 	retCode=$?
-	#curl -I $webSite 2>&1 | egrep 'curl:|^HTTP'
-	#curl -sSw %{certs} $webSite | egrep '(Subject|Issuer):'
 	getCertsCMD="curl -k -sSw %{certs} $webSite"
-elif which gnutls-cli &>/dev/null;then
-	#gnutls-cli $webSite -p $port < /dev/null | grep 'subject\s*.CN=[^,]*'
-	getCertsCMD="gnutls-cli --print-cert $webSite -p $port"
-elif which openssl &>/dev/null;then
-	#openssl s_client -connect $webSite:$port < /dev/null 2>/dev/null | grep s:.*CN.
-	openssl s_client -connect $webSite:$port < /dev/null 2>/dev/null | grep "Verify return code: 0" -q
-	[ $? == 1 ] && retCode=60
+elif which gnutls-cli &> /dev/null;then
+	getCertsCMD="gnutls-cli --print-cert $fqdn -p $port"
+	$getCertsCMD 2>&1 | grep "Error in the certificate." -q && retCode=60
+elif which openssl &> /dev/null;then
 	getCertsCMD="openssl s_client -connect $fqdn:$port -showcerts"
+	$getCertsCMD < /dev/null 2> /dev/null | grep "Verify return code: 20" && retCode=60
 fi
+#echo "=> retCode = $retCode"
 
 if [ $retCode == 60 ];then
 #set -x
-	$getCertsCMD </dev/null 2>/dev/null \
+	$getCertsCMD </dev/null 2> /dev/null \
 		| awk -v fqdn=$fqdn '
 n && /-----BEGIN CERTIFICATE-----/ { certFileName=fqdn "-" n ".crt" }
 n && certFileName { print > certFileName }
