@@ -1,5 +1,5 @@
 Get-Process |
-Where-Object { $_.ProcessName -in 'brave' , 'chrome', 'falkon' , 'firefox' , 'msedge' , 'opera', 'qutebrowser' } |
+Where-Object { $_.ProcessName -in 'brave' , 'chrome', 'falkon' , 'firefox' , 'librewolf' ,  'msedge' , 'opera', 'qutebrowser' } |
 Group-Object ProcessName |
 ForEach-Object {
 	[PSCustomObject]@{
