@@ -44,7 +44,7 @@ elif which gnutls-cli &> /dev/null;then
 	$getCertsCMD 2>&1 | grep "Error in the certificate." -q && retCode=60
 elif which openssl &> /dev/null;then
 	getCertsCMD="openssl s_client -connect $fqdn:$port -showcerts"
-	$getCertsCMD < /dev/null 2> /dev/null | grep "Verify return code: 20" && retCode=60
+	$getCertsCMD < /dev/null 2> /dev/null | grep "Verify return code: 20" -q && retCode=60
 fi
 #echo "=> retCode = $retCode"
 
