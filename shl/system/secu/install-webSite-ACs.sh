@@ -32,7 +32,6 @@ if [ $# != 1 ];then
 	exit 2
 fi
 
-set -x
 webSite=$1
 fqdn=${webSite#http*://}
 fqdn=${fqdn%%/*}
@@ -52,7 +51,6 @@ fi
 #echo "=> retCode = $retCode"
 
 if [ $retCode == 60 ];then
-#set -x
 	$getCertsCMD </dev/null 2> /dev/null \
 		| awk -v fqdn=$fqdn '
 n && /-----BEGIN CERTIFICATE-----/ { certFileName=fqdn "-" n ".crt" }
@@ -68,7 +66,7 @@ n && certFileName { print > certFileName }
 
 		$sudo mv -v $certFileName $acCertsDIR/$commonName.crt
 		openssl x509 -in $parent_AC_URL | $sudo openssl x509 -out $acCertsDIR/$parent_AC_CommonName.crt
-#set +x
+
 		# To test, type :
 		# sudo rm $acCertsDIR/$commonName.crt -vf && sudo update-ca-certificates -f
 		# and re-run this script.
