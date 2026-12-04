@@ -2,6 +2,11 @@
 
 set -o nounset
 
+if [ $# != 1 ];then
+	echo "=> ERROR: Usage: $0 webSiteURL." >&2
+	exit 2
+fi
+
 ID_LIKE=""
 source <(grep -w ID_LIKE /etc/os-release)
 if test -n "$ID_LIKE";then
@@ -23,13 +28,6 @@ test $(id -u) == 0 && sudo="" || sudo=$(type -P sudo)
 if [ $distribFamily == debian ];then
 	aptNoVerifyOption="Acquire::https::Verify-Peer=false"
 	#! which curl &>/dev/null && $sudo apt -o $aptNoVerifyOption update && $sudo apt -o $aptNoVerifyOption install -V curl -y
-fi
-
-#! which curl &>/dev/null && echo "=> ERROR: You need to install <curl> first." >&2 && exit 1
-
-if [ $# != 1 ];then
-	echo "=> ERROR: Usage: $0 webSiteURL." >&2
-	exit 2
 fi
 
 webSite=$1
