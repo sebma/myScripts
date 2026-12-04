@@ -47,7 +47,7 @@ function pfxSPLIT($pfxFile) {
 
 	& $openssl pkey -in "$pfxFilePrefix-PKEY-Bags.pem" -out "$pfxFilePrefix-PKEY.pem" #To remove the bag attributes
 	& $openssl x509 -in "$pfxFilePrefix-CRT-Bags.pem"  -out "$pfxFilePrefix-CRT.pem"  #To remove the bag attributes
-	[string[]](& $openssl crl2pkcs7 -nocrl -certfile "$pfxFilePrefix-CHAIN-Bags.pem" | & $openssl pkcs7 -print_certs | sls -n " CN =|^$") | out-file -e utf8 "$pfxFilePrefix-CHAIN.pem" #To remove the bag attributes
+	[string[]](& $openssl crl2pkcs7 -nocrl -certfile "$pfxFilePrefix-CHAIN-Bags.pem" | & $openssl pkcs7 -print_certs | sls -NotMatch " CN =|^$") | out-file -e utf8 "$pfxFilePrefix-CHAIN.pem" #To remove the bag attributes
 
 	"=> Certificate summary of $pfxFilePrefix-CRT.pem :"
 	& $openssl x509 -in "$pfxFilePrefix-CRT.pem" -noout -subject -issuer -dates -ocsp_uri -nameopt multiline -ext "subjectAltName,keyUsage,extendedKeyUsage,crlDistributionPoints,authorityInfoAccess"
