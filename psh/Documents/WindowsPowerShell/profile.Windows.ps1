@@ -122,7 +122,7 @@ function findService {
 }
 
 function host1($name, $server) {
-	(nslookup $name $server 2>$null | sls -n Addresses: | sls Nom,Name,Address)[-2..-1] | Out-String -stream | % { $_.split(' ')[-1] }
+	(nslookup $name $server 2>$null | sls -NotMatch Addresses: | sls Nom,Name,Address)[-2..-1] | Out-String -stream | % { $_.split(' ')[-1] }
 }
 
 function lastBoot {
