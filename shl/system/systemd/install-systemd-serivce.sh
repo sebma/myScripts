@@ -17,6 +17,5 @@ if [ ! -f /etc/systemd/system/$serviceFileName ]; then
 fi
 
 $sudo systemctl daemon-reload
-$sudo systemctl enable $serviceFileName
-$sudo systemctl start $serviceFileName
+$sudo systemctl enable --now $serviceFileName
 $sudo systemctl status $serviceFileName
